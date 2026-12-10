@@ -27,7 +27,8 @@ est hors ligne. Aucune image : les icônes sont des SVG inline.
    vos appareils ? » + bouton « Trouver le service fait pour moi ».
    Toucher l'écran lance directement le questionnaire.
 2. **Questionnaire — 2 parcours, une question par écran.** La 1re question
-   (« Qu'est-ce qui vous préoccupe le plus ? ») détermine le parcours, et
+   (« Qu'est-ce qui vous préoccupe le plus ? », 2 réponses : une panne,
+   ou protéger son ordinateur et son téléphone) détermine le parcours, et
    ensuite on ne pose QUE les questions de ce service-là :
    - **Parcours Darty Max** (la cliente craint une panne) : quels appareils
      à la maison (choix multiples), un appareil est-il déjà tombé en panne ?,
@@ -100,5 +101,5 @@ décembre 2026).
 Le site est publié avec GitHub Pages, à la racine de la branche `main` du dépôt
 `GuiBrg17/Fnac-Borne-Darty-Vie` : https://guibrg17.github.io/Fnac-Borne-Darty-Vie/
 
-Penser à incrémenter `?v=5` dans `index.html` à chaque mise à jour pour que
-les bornes rechargent les fichiers. Version actuelle : v5 (2 parcours séparés Darty Max / Fnac Vie, plus de bouton vendeur ni de compteur de questions).
+Penser à incrémenter `?v=6` dans `index.html` à chaque mise à jour pour que
+les bornes rechargent les fichiers. Version actuelle : v6 (1re question à 2 réponses seulement, « Être aidé au quotidien » retirée).

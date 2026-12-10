@@ -73,7 +73,6 @@ export const QUESTION_DEPART =   {
     options: [
       { id: 'panne', label: 'Une panne d’appareil', sub: 'Machine à laver, TV, frigo… une panne, ça coûte cher à réparer.', icon: 'i-wrench' },
       { id: 'proteger', label: 'Protéger mon ordinateur et mon téléphone', sub: 'Virus, arnaques, mots de passe…', icon: 'i-shield' },
-      { id: 'aide', label: 'Être aidé pour le numérique au quotidien', sub: 'Un expert qui m’explique, en magasin ou à distance.', icon: 'i-users' },
     ],
   }
 
@@ -213,7 +212,6 @@ export function calculerRecommandation(r) {
   let scoreVie = 0;
   if (r.preoccupation === 'panne') scoreDarty += 3;
   if (r.preoccupation === 'proteger') scoreVie += 3;
-  if (r.preoccupation === 'aide') scoreVie += 2;
   scoreDarty += aAppareil.length;
   if (a.has('ordi')) scoreVie += 2;
   // Questions centrées Darty Max : pannes, garantie, âge des appareils.
@@ -250,7 +248,7 @@ export function calculerRecommandation(r) {
   else if (r.bureautique === 'souvent') vieFormule = 'perso';
 
   // Le service est déterminé par le parcours suivi : la 1re question
-  // a déjà tranché entre Darty Max (panne) et Fnac Vie (protection / aide).
+  // a déjà tranché entre Darty Max (panne) et Fnac Vie (protection).
   // Les scores ne servent plus qu'à titre indicatif.
   const primaire = r.preoccupation === 'panne' ? 'darty' : 'vie';
 
