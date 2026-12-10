@@ -84,6 +84,72 @@ export const QUESTIONS = [
     ],
   },
   {
+    id: 'pannes',
+    titre: 'Un de vos appareils est-il déjà tombé en panne ?',
+    indice: 'Darty Max sert justement à ne plus payer les pannes au coup par coup.',
+    multiple: false,
+    options: [
+      { id: 'plusieurs', label: 'Oui, plusieurs fois', sub: 'Ça arrive régulièrement à la maison.', icon: 'i-wrench' },
+      { id: 'une', label: 'Oui, une fois', sub: 'Une seule panne pour l’instant.', icon: 'i-wrench' },
+      { id: 'jamais', label: 'Non, jamais', sub: 'Aucune panne jusqu’ici.', icon: 'i-check' },
+    ],
+  },
+  {
+    id: 'garantie',
+    titre: 'Vos appareils sont-ils encore sous garantie ?',
+    indice: 'Quand la garantie est finie, une panne est entièrement à votre charge.',
+    multiple: false,
+    options: [
+      { id: 'non', label: 'Non, plus sous garantie', sub: 'La plupart de mes appareils ne sont plus garantis.', icon: 'i-wrench' },
+      { id: 'certains', label: 'Certains seulement', sub: 'Quelques-uns sont encore garantis.', icon: 'i-wrench' },
+      { id: 'oui', label: 'Oui, presque tous', sub: 'Mes appareils sont encore sous garantie.', icon: 'i-check' },
+    ],
+  },
+  {
+    id: 'age',
+    titre: 'Vos appareils à la maison ont quel âge, en général ?',
+    indice: 'Plus un appareil est âgé, plus le risque de panne augmente.',
+    multiple: false,
+    options: [
+      { id: 'vieux', label: 'Plus de 5 ans', sub: 'La plupart ont plus de 5 ans.', icon: 'i-washer' },
+      { id: 'moyen', label: 'Entre 2 et 5 ans', sub: 'Ni neufs, ni très vieux.', icon: 'i-washer' },
+      { id: 'recent', label: 'Moins de 2 ans', sub: 'Presque tout est récent.', icon: 'i-check' },
+    ],
+  },
+  {
+    id: 'arnaques',
+    titre: 'Avez-vous déjà reçu un message ou un appel suspect ?',
+    indice: 'Arnaque, faux conseiller, faux colis à livrer…',
+    multiple: false,
+    options: [
+      { id: 'plusieurs', label: 'Oui, plusieurs fois', sub: 'Ça m’arrive régulièrement.', icon: 'i-shield' },
+      { id: 'une', label: 'Oui, une fois', sub: 'Une seule fois pour l’instant.', icon: 'i-shield' },
+      { id: 'jamais', label: 'Non, jamais', sub: 'Je n’en ai jamais reçu.', icon: 'i-check' },
+    ],
+  },
+  {
+    id: 'bloque',
+    titre: 'Vous arrive-t-il d’être bloqué avec votre ordinateur ou votre téléphone ?',
+    indice: 'Un message d’erreur, une mise à jour, quelque chose qui ne marche plus…',
+    multiple: false,
+    options: [
+      { id: 'souvent', label: 'Oui, souvent', sub: 'Ça m’arrive régulièrement.', icon: 'i-users' },
+      { id: 'parfois', label: 'Parfois', sub: 'De temps en temps.', icon: 'i-users' },
+      { id: 'jamais', label: 'Non, jamais', sub: 'Je me débrouille toujours seul.', icon: 'i-check' },
+    ],
+  },
+  {
+    id: 'motsdepasse',
+    titre: 'Pour vos comptes en ligne, vous utilisez…',
+    indice: 'Mail, banque, réseaux sociaux, achats en ligne…',
+    multiple: false,
+    options: [
+      { id: 'meme', label: 'Le même mot de passe presque partout', sub: 'C’est plus simple à retenir.', icon: 'i-shield' },
+      { id: 'quelques', label: 'Quelques mots de passe différents', sub: 'J’en ai 2 ou 3 que je réutilise.', icon: 'i-shield' },
+      { id: 'differents', label: 'Un mot de passe différent par compte', sub: 'Ou un gestionnaire de mots de passe.', icon: 'i-check' },
+    ],
+  },
+  {
     id: 'bureautique',
     titre: 'Utilisez-vous Word, Excel, PowerPoint ou le stockage en ligne ?',
     indice: 'Par exemple pour écrire des documents, faire des tableaux ou garder des photos en ligne.',
@@ -129,6 +195,20 @@ export function calculerRecommandation(r) {
   if (r.preoccupation === 'aide') scoreVie += 2;
   scoreDarty += aAppareil.length;
   if (a.has('ordi')) scoreVie += 2;
+  // Questions centrées Darty Max : pannes, garantie, âge des appareils.
+  if (r.pannes === 'plusieurs') scoreDarty += 2;
+  if (r.pannes === 'une') scoreDarty += 1;
+  if (r.garantie === 'non') scoreDarty += 2;
+  if (r.garantie === 'certains') scoreDarty += 1;
+  if (r.age === 'vieux') scoreDarty += 2;
+  if (r.age === 'moyen') scoreDarty += 1;
+  // Questions centrées Fnac Vie Digitale : arnaques, blocages, mots de passe.
+  if (r.arnaques === 'plusieurs') scoreVie += 2;
+  if (r.arnaques === 'une') scoreVie += 1;
+  if (r.bloque === 'souvent') scoreVie += 2;
+  if (r.bloque === 'parfois') scoreVie += 1;
+  if (r.motsdepasse === 'meme') scoreVie += 2;
+  if (r.motsdepasse === 'quelques') scoreVie += 1;
   if (r.bureautique === 'souvent') scoreVie += 2;
   if (r.bureautique === 'unpeu') scoreVie += 1;
   if (r.foyer === 'famille') scoreVie += 1;
@@ -153,6 +233,16 @@ export function calculerRecommandation(r) {
   else if (scoreDarty === scoreVie) primaire = r.preoccupation === 'panne' ? 'darty' : 'vie';
 
   const pourquoi = [];
+  // Un point personnalisé, lié à ce que la cliente a répondu.
+  if (primaire === 'darty' && r.pannes === 'plusieurs') {
+    pourquoi.push('Vous avez déjà connu plusieurs pannes : avec Darty Max, la prochaine ne vous coûtera rien de plus que l’abonnement.');
+  } else if (primaire === 'darty' && r.garantie === 'non') {
+    pourquoi.push('Vos appareils ne sont plus sous garantie : c’est justement là que Darty Max prend le relais.');
+  } else if (primaire === 'vie' && r.arnaques === 'plusieurs') {
+    pourquoi.push('Vous avez déjà reçu plusieurs messages suspects : Ma Protection bloque les arnaques avant que vous cliquiez dessus.');
+  } else if (primaire === 'vie' && r.motsdepasse === 'meme') {
+    pourquoi.push('Avec le même mot de passe presque partout, un seul piratage suffit : le gestionnaire de mots de passe inclus vous en crée un différent par compte.');
+  }
   if (primaire === 'darty') {
     pourquoi.push(
       `Si votre ${univers} tombe en panne, la réparation est illimitée : déplacement, diagnostic, pièces et main-d’œuvre inclus.`,
