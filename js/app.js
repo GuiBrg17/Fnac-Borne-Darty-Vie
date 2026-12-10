@@ -86,8 +86,7 @@ export const PARCOURS_DARTY = [
       { id: 'gros', label: 'Gros électroménager', sub: 'Machine à laver, frigo, four, lave-vaisselle.', icon: 'i-washer' },
       { id: 'tv', label: 'TV et son', sub: 'Téléviseur, barre de son, enceintes.', icon: 'i-tv' },
       { id: 'petit', label: 'Petit électroménager', sub: 'Aspirateur, cafetière, robot…', icon: 'i-wrench' },
-      { id: 'photo', label: 'Photo et multimédia', sub: 'Appareil photo, console, ordinateur multimédia.', icon: 'i-laptop' },
-      { id: 'ordi', label: 'Ordinateur et smartphone', sub: 'PC, Mac, tablette, téléphone.', icon: 'i-laptop' },
+      { id: 'photo', label: 'Photo et multimédia', sub: 'Appareil photo, console de jeu, home cinéma.', icon: 'i-laptop' },
     ],
   },
   {
@@ -198,7 +197,6 @@ const LABELS_APPAREILS = {
   tv: 'TV',
   petit: 'petit électroménager',
   photo: 'photo et multimédia',
-  ordi: 'ordinateur et smartphone',
 };
 
 /* ---------- Logique de recommandation (fonction pure, testable) ---------- */
@@ -213,7 +211,6 @@ export function calculerRecommandation(r) {
   if (r.preoccupation === 'panne') scoreDarty += 3;
   if (r.preoccupation === 'proteger') scoreVie += 3;
   scoreDarty += aAppareil.length;
-  if (a.has('ordi')) scoreVie += 2;
   // Questions centrées Darty Max : pannes, garantie, âge des appareils.
   if (r.pannes === 'plusieurs') scoreDarty += 2;
   if (r.pannes === 'une') scoreDarty += 1;

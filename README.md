@@ -101,5 +101,5 @@ décembre 2026).
 Le site est publié avec GitHub Pages, à la racine de la branche `main` du dépôt
 `GuiBrg17/Fnac-Borne-Darty-Vie` : https://guibrg17.github.io/Fnac-Borne-Darty-Vie/
 
-Penser à incrémenter `?v=6` dans `index.html` à chaque mise à jour pour que
-les bornes rechargent les fichiers. Version actuelle : v6 (1re question à 2 réponses seulement, « Être aidé au quotidien » retirée).
+Penser à incrémenter `?v=7` dans `index.html` à chaque mise à jour pour que
+les bornes rechargent les fichiers. Version actuelle : v7 (« Ordinateur et smartphone » retiré des appareils du parcours Darty Max, qui ne couvre pas les smartphones).
