@@ -9,12 +9,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Darty Max &amp; Fnac Vie Digitale — Borne Fnac Jeanne d'Arc</title>
-<meta name="description" content="Trouvez le service fait pour vous : Darty Max ou Fnac Vie Digitale. Répondez à 5 questions et découvrez pourquoi ce service vous serait utile.">
+<meta name="description" content="Trouvez le service fait pour vous : Darty Max ou Fnac Vie Digitale. Répondez à 4 questions, une par une, et découvrez à la fin pourquoi ce service vous serait utile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="css/kiosk.css?v=2">
-<script type="module" src="js/app.js?v=2"></script>
+<link rel="stylesheet" href="css/kiosk.css?v=3">
+<script type="module" src="js/app.js?v=3"></script>
 </head>
 <body class="is-idle">
 
@@ -44,7 +44,7 @@
   <div class="idle-copy">
     <p class="idle-hello">Bonjour&nbsp;!</p>
     <h1 class="idle-title">Besoin d'aide pour protéger vos appareils&nbsp;?</h1>
-    <p class="idle-sub">Répondez à 5 petites questions&nbsp;: on vous montre le service fait pour vous, et pourquoi il vous serait utile.</p>
+    <p class="idle-sub">Répondez à 4 petites questions, une par une&nbsp;: à la fin, on vous montre le service fait pour vous, et pourquoi il vous serait utile.</p>
   </div>
 
   <div class="idle-cta-wrap">
@@ -53,24 +53,6 @@
       Trouver le service fait pour moi
     </button>
     <p class="idle-hint">2 minutes, sans inscription, sans engagement.</p>
-  </div>
-
-  <div class="idle-cards" role="group" aria-label="Voir les fiches des services">
-    <button type="button" class="idle-card" data-fiche="darty">
-      <svg aria-hidden="true"><use href="#i-wrench"/></svg>
-      <strong>À quoi sert Darty&nbsp;Max&nbsp;?</strong>
-      <span>Réparation illimitée de vos appareils</span>
-    </button>
-    <button type="button" class="idle-card" data-fiche="vie">
-      <svg aria-hidden="true"><use href="#i-shield"/></svg>
-      <strong>À quoi sert Fnac&nbsp;Vie&nbsp;Digitale&nbsp;?</strong>
-      <span>Protéger ordinateur et téléphone</span>
-    </button>
-    <button type="button" class="idle-card" data-fiche="vie365">
-      <svg aria-hidden="true"><use href="#i-doc"/></svg>
-      <strong>À quoi sert Fnac&nbsp;Vie&nbsp;365&nbsp;?</strong>
-      <span>En plus : Microsoft&nbsp;365 et Copilot</span>
-    </button>
   </div>
 
   <div class="idle-cta" aria-hidden="true"><span class="idle-cta-dot"></span>Touchez l'écran pour commencer</div>
@@ -89,44 +71,16 @@
     </button>
   </header>
 
-  <!-- Écran d'accueil de l'application (après la veille) -->
-  <section class="screen" id="screen-home" aria-label="Accueil">
-    <h1 class="screen-title">Protéger vos appareils, sans y penser</h1>
-    <p class="screen-sub">Deux services, un seul but : que vos appareils durent plus longtemps, et que vous ne restiez jamais bloqué.</p>
-    <div class="home-grid">
-      <button type="button" class="home-card home-card-primary" id="homeQuizBtn">
-        <svg aria-hidden="true"><use href="#i-shield"/></svg>
-        <strong>Trouver le service fait pour moi</strong>
-        <span>5 questions, 2 minutes, une recommandation claire</span>
-      </button>
-      <button type="button" class="home-card" data-fiche="darty">
-        <svg aria-hidden="true"><use href="#i-wrench"/></svg>
-        <strong>Darty Max</strong>
-        <span>À partir de 11,99&nbsp;€/mois — réparation illimitée</span>
-      </button>
-      <button type="button" class="home-card" data-fiche="vie">
-        <svg aria-hidden="true"><use href="#i-laptop"/></svg>
-        <strong>Fnac Vie Digitale</strong>
-        <span>À partir de 9,99&nbsp;€/mois — protection et aide</span>
-      </button>
-      <button type="button" class="home-card" data-fiche="vie365">
-        <svg aria-hidden="true"><use href="#i-doc"/></svg>
-        <strong>Fnac Vie Digitale 365</strong>
-        <span>À partir de 19,99&nbsp;€/mois — avec Microsoft&nbsp;365</span>
-      </button>
-    </div>
-  </section>
-
-  <!-- Questionnaire -->
+  <!-- Questionnaire : parcours linéaire, une question par écran -->
   <section class="screen" id="screen-quiz" hidden aria-label="Questionnaire">
     <div class="quiz-top">
       <button type="button" class="btn btn-ghost" id="quizBackBtn">
         <svg aria-hidden="true"><use href="#i-back"/></svg>
         Retour
       </button>
-      <p class="quiz-step" id="quizStepLabel">Question 1 sur 5</p>
+      <p class="quiz-step" id="quizStepLabel">Question 1 sur 4</p>
     </div>
-    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" aria-label="Progression du questionnaire" id="quizProgress">
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" aria-label="Progression du questionnaire" id="quizProgress">
       <div class="progress-fill" id="quizProgressFill"></div>
     </div>
     <h1 class="screen-title" id="quizQuestion"></h1>
@@ -157,21 +111,8 @@
     </article>
 
     <div class="result-actions">
-      <button type="button" class="btn btn-dark btn-big" id="otherServiceBtn">Voir aussi l'autre service</button>
-      <button type="button" class="btn btn-ghost btn-big" id="resultFicheBtn">Voir la fiche complète</button>
-      <button type="button" class="btn btn-ghost btn-big" id="restartBtn">Refaire le questionnaire</button>
+      <button type="button" class="btn btn-dark btn-big" id="restartBtn">Refaire le questionnaire</button>
     </div>
-  </section>
-
-  <!-- Fiche détaillée -->
-  <section class="screen" id="screen-fiche" hidden aria-label="Fiche du service">
-    <div class="quiz-top">
-      <button type="button" class="btn btn-ghost" id="ficheBackBtn">
-        <svg aria-hidden="true"><use href="#i-back"/></svg>
-        Retour
-      </button>
-    </div>
-    <article class="fiche" id="ficheContent"></article>
   </section>
 
   <footer class="app-footer">

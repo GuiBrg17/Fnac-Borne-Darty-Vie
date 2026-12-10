@@ -105,17 +105,6 @@ export const QUESTIONS = [
       { id: 'famille', label: 'Pour toute la famille', sub: 'Jusqu’à 6 personnes avec la formule Famille.', icon: 'i-users' },
     ],
   },
-  {
-    id: 'budget',
-    titre: 'Quel budget mensuel vous semble acceptable ?',
-    indice: 'C’est juste pour vous orienter : on vous montrera toujours le prix exact.',
-    multiple: false,
-    options: [
-      { id: 'moins12', label: 'Moins de 12 € par mois', sub: '', icon: 'i-check' },
-      { id: '15-17', label: 'Autour de 15 à 17 € par mois', sub: '', icon: 'i-check' },
-      { id: '20-23', label: 'Autour de 20 à 23 € par mois', sub: '', icon: 'i-check' },
-    ],
-  },
 ];
 
 const LABELS_APPAREILS = {
@@ -153,21 +142,15 @@ export function calculerRecommandation(r) {
     LABELS_APPAREILS[aAppareil[0]] || 'gros électroménager';
 
   // Formule Fnac Vie Digitale adaptée à l'usage et au foyer.
+  // Sans question budget : on recommande la formule qui correspond
+  // à l'usage déclaré, et on montre toujours son prix exact à la fin.
   let vieFormule = 'base';
   if (r.foyer === 'famille') vieFormule = 'famille';
   else if (r.bureautique === 'souvent') vieFormule = 'perso';
-  else if (r.bureautique === 'unpeu' && r.budget !== 'moins12') vieFormule = 'perso';
 
   let primaire = 'vie';
   if (scoreDarty > scoreVie) primaire = 'darty';
   else if (scoreDarty === scoreVie) primaire = r.preoccupation === 'panne' ? 'darty' : 'vie';
-
-  // Budget : on signale quand la formule recommandée dépasse le budget choisi.
-  const prixDarty = { essentiel: 11.99, 'essentiel-plus': 14.99, evolution: 16.99, integral: 21.99 }[dartyFormule];
-  const prixVie = { base: 9.99, perso: 19.99, famille: 22.99 }[vieFormule];
-  const budgetMax = { moins12: 12, '15-17': 17, '20-23': 23 }[r.budget] || 99;
-  const prixPrimaire = primaire === 'darty' ? prixDarty : prixVie;
-  const horsBudget = prixPrimaire > budgetMax;
 
   const pourquoi = [];
   if (primaire === 'darty') {
@@ -207,79 +190,25 @@ export function calculerRecommandation(r) {
     univers,
     scoreDarty,
     scoreVie,
-    horsBudget,
     pourquoi,
   };
 }
 
-/* ---------- Fiches argumentaires ---------- */
-
-export const FICHES = {
-  darty: {
-    titre: 'À quoi sert Darty Max ?',
-    prix: 'À partir de 11,99 €/mois — engagement 12 mois.',
-    sert: 'Darty Max sert à ne plus avoir peur de la panne. Quand un de vos appareils couverts tombe en panne, Darty s’occupe de le réparer, sans que vous ayez à chercher un réparateur, à comparer des devis ou à payer une grosse facture d’un coup.',
-    pourQui: 'Pour les personnes qui ont des appareils à la maison — machine à laver, frigo, TV, aspirateur, appareil photo — et qui veulent être tranquilles si l’un d’eux tombe en panne.',
-    inclus: SERVICES.darty.inclus,
-    nonInclus: [
-      'La protection antivirus et Microsoft 365 : ce n’est pas Darty Max, c’est Fnac Vie Digitale.',
-      'Les smartphones ne sont pas couverts par la formule Intégral.',
-      'La franchise de 49 € s’applique uniquement à la première réparation d’un produit acheté ailleurs que chez Darty ou la Fnac, et après la souscription.',
-    ],
-    tableau: [
-      ['Essentiel', '11,99 €/mois', '1 univers au choix : gros électroménager, multimédia ou petit électroménager'],
-      ['Essentiel+', '14,99 €/mois', 'Gros électroménager + TV'],
-      ['Évolution', '16,99 €/mois', 'Gros électroménager + petit électroménager + TV + son'],
-      ['Intégral', '21,99 €/mois', 'Tout ça + photo et multimédia, hors smartphones'],
-    ],
-    note: 'Engagement 12 mois pour toutes les formules. Carte cadeau jusqu’à 100 % du prix d’achat si l’appareil est irréparable (jusqu’à 5 000 € par produit). Bonus réparation de 15 à 60 €.',
-  },
-  vie: {
-    titre: 'À quoi sert Fnac Vie Digitale seul ?',
-    prix: '9,99 €/mois avec engagement 12 mois — 11,99 €/mois sans engagement.',
-    sert: 'Fnac Vie Digitale seul sert à protéger votre vie numérique : votre ordinateur, votre téléphone et vos données. Il vous protège contre les virus et les arnaques en ligne, il garde vos mots de passe en sécurité, et il vous donne un expert à appeler quand vous êtes bloqué.',
-    pourQui: 'Pour les personnes qui utilisent un ordinateur ou un téléphone tous les jours, qui reçoivent des messages suspects, ou qui aimeraient avoir quelqu’un à appeler quand quelque chose ne marche plus.',
-    inclus: SERVICES.vie.inclusBase,
-    nonInclus: [
-      'Microsoft 365 (Word, Excel, PowerPoint, OneDrive) : il faut la formule 365.',
-      'Copilot, l’assistant IA de Microsoft : il faut la formule 365.',
-      'La réparation de vos appareils électroménagers : c’est Darty Max.',
-    ],
-    tableau: null,
-    note: 'Offre annuelle à confirmer en magasin : 99 €/an (conditions générales de juin 2025, non reprises sur la page officielle de décembre 2026).',
-  },
-  vie365: {
-    titre: 'À quoi sert Fnac Vie Digitale 365 ?',
-    prix: '365 Personnel : 19,99 €/mois avec engagement (21,99 € sans). 365 Famille : 22,99 €/mois avec engagement (24,99 € sans).',
-    sert: 'Fnac Vie Digitale 365, c’est la formule de base — protection, experts Labo Fnac, Fnac+ — plus Microsoft 365 et Copilot. Vous pouvez écrire vos documents, faire vos tableaux, garder vos photos en ligne, et vous faire aider par une intelligence artificielle, sur votre ordinateur comme sur votre téléphone.',
-    pourQui: 'Pour les personnes qui utilisent souvent Word, Excel ou PowerPoint, qui veulent garder leurs fichiers en ligne, ou pour une famille qui veut partager ces outils : jusqu’à 6 comptes avec la formule Famille.',
-    inclus: [
-      ...SERVICES.vie.inclusBase,
-      'Microsoft 365 : Word, Excel, PowerPoint et 1 To de stockage OneDrive — 1 compte et jusqu’à 5 appareils en même temps (Personnel), jusqu’à 6 comptes et 1 To par compte (Famille).',
-      'Copilot, l’assistant IA de Microsoft.',
-    ],
-    nonInclus: [
-      'La réparation de vos appareils électroménagers : c’est Darty Max.',
-      'Les smartphones ne sont pas couverts par Darty Max Intégral — mais ce n’est pas le même service.',
-    ],
-    tableau: [
-      ['365 Personnel', '19,99 €/mois avec engagement', 'Microsoft 365 : 1 compte, 1 To OneDrive, jusqu’à 5 appareils en même temps'],
-      ['365 Famille', '22,99 €/mois avec engagement', 'Microsoft 365 : jusqu’à 6 comptes, 1 To par compte, 5 appareils en même temps par membre'],
-    ],
-    note: 'Offres annuelles à confirmer en magasin : 365 Personnel 199 €/an, 365 Famille 229 €/an (conditions générales de juin 2025, non reprises sur la page officielle de décembre 2026).',
-  },
-};
+/* ---------- Explication du service ----------
+   Il n'y a plus de fiches séparées : l'explication du service
+   recommandé (à quoi ça sert, pourquoi, ce qui est inclus, prix)
+   est affichée uniquement à la fin, sur l'écran de recommandation. */
 
 /* ---------- Application (navigateur uniquement) ---------- */
 
 const IDLE_DELAY_MS = 90 * 1000;
-const state = { reponses: {}, etape: 0, fiche: null, derniereReco: null };
+const state = { reponses: {}, etape: 0, derniereReco: null };
 let idleTimer = null;
 
 function $(id) { return document.getElementById(id); }
 
 function afficherEcran(id) {
-  ['screen-home', 'screen-quiz', 'screen-result', 'screen-fiche'].forEach((s) => {
+  ['screen-quiz', 'screen-result'].forEach((s) => {
     $(s).hidden = s !== id;
   });
 }
@@ -288,7 +217,6 @@ function entrerApplication() {
   document.body.classList.remove('is-idle');
   document.body.classList.add('is-app');
   $('appScreen').inert = false;
-  afficherEcran('screen-home');
   relancerMinuteur();
 }
 
@@ -374,7 +302,6 @@ function choisirReponse(q, opt, btn) {
 function afficherResultat() {
   const reco = calculerRecommandation(state.reponses);
   state.derniereReco = reco;
-  const autre = reco.primaire === 'darty' ? 'vie' : 'darty';
 
   if (reco.primaire === 'darty') {
     const f = SERVICES.darty.formules[reco.dartyFormule];
@@ -385,11 +312,7 @@ function afficherResultat() {
     $('recoPrice').textContent = f.prix;
     $('recoPriceNote').textContent = `${SERVICES.darty.engagement} ${f.detail}`;
     $('recoIncluded').innerHTML = SERVICES.darty.inclus.map((x) => `<li>${x}</li>`).join('');
-    $('recoNotice').textContent = reco.horsBudget
-      ? 'Cette formule dépasse un peu le budget que vous avez indiqué : si vous préférez rester en dessous de votre budget, la formule Essentiel à 11,99 €/mois couvre déjà 1 univers au choix. Demandez à un vendeur, il vous aidera à choisir.'
-      : 'Franchise de 49 € uniquement à la première réparation d’un produit acheté ailleurs que chez Darty ou la Fnac, et après la souscription.';
-    $('otherServiceBtn').textContent = 'Voir aussi Fnac Vie Digitale';
-    $('resultFicheBtn').dataset.fiche = 'darty';
+    $('recoNotice').textContent = 'Franchise de 49 € uniquement à la première réparation d’un produit acheté ailleurs que chez Darty ou la Fnac, et après la souscription.';
   } else {
     const f = reco.vieFormule === 'base' ? SERVICES.vie.base : SERVICES.vie[reco.vieFormule];
     $('recoBadge').textContent = 'Fnac Vie Digitale';
@@ -408,40 +331,11 @@ function afficherResultat() {
       inclus.push('Microsoft 365 : jusqu’à 6 comptes, 1 To de stockage OneDrive par compte, 5 appareils en même temps par membre.', 'Copilot, l’assistant IA de Microsoft.');
     }
     $('recoIncluded').innerHTML = inclus.map((x) => `<li>${x}</li>`).join('');
-    $('recoNotice').textContent = reco.horsBudget
-      ? 'Cette formule dépasse un peu le budget que vous avez indiqué : la formule de base à 9,99 €/mois avec engagement vous protège déjà, sans Microsoft 365. Demandez à un vendeur, il vous aidera à choisir.'
-      : `${SERVICES.vie.annuel} À confirmer en magasin.`;
-    $('otherServiceBtn').textContent = 'Voir aussi Darty Max';
-    $('resultFicheBtn').dataset.fiche = reco.vieFormule === 'base' ? 'vie' : 'vie365';
+    $('recoNotice').textContent = `${SERVICES.vie.annuel} À confirmer en magasin.`;
   }
 
   $('recoWhy').innerHTML = reco.pourquoi.map((x) => `<li>${x}</li>`).join('');
-  $('otherServiceBtn').dataset.fiche = autre === 'darty' ? 'darty' : (reco.vieFormule === 'base' ? 'vie' : 'vie365');
   afficherEcran('screen-result');
-  relancerMinuteur();
-}
-
-function afficherFiche(id) {
-  const fiche = FICHES[id];
-  if (!fiche) return;
-  state.fiche = id;
-  const tableau = fiche.tableau
-    ? `<h2>Les formules et les prix</h2><table><thead><tr><th>Formule</th><th>Prix</th><th>Ce qui est couvert</th></tr></thead><tbody>${fiche.tableau.map((r) => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`
-    : '';
-  $('ficheContent').innerHTML =
-    `<h1>${fiche.titre}</h1>` +
-    `<p class="fiche-price">${fiche.prix}</p>` +
-    `<h2>À quoi ça sert ?</h2><p>${fiche.sert}</p>` +
-    `<h2>Pour qui ?</h2><p>${fiche.pourQui}</p>` +
-    `<h2>Ce qui est inclus</h2><ul>${fiche.inclus.map((x) => `<li>${x}</li>`).join('')}</ul>` +
-    `<h2>Ce qui n’est pas inclus</h2><ul>${fiche.nonInclus.map((x) => `<li>${x}</li>`).join('')}</ul>` +
-    tableau +
-    `<p class="fiche-note">${fiche.note}</p>` +
-    `<div class="fiche-cta"><button type="button" class="btn btn-dark btn-big" id="ficheQuizBtn">Trouver le service fait pour moi</button>` +
-    `<button type="button" class="btn btn-ghost btn-big" id="ficheVendorBtn">Appeler un vendeur</button></div>`;
-  $('ficheQuizBtn').addEventListener('click', demarrerQuiz);
-  $('ficheVendorBtn').addEventListener('click', ouvrirVendeur);
-  afficherEcran('screen-fiche');
   relancerMinuteur();
 }
 
@@ -459,13 +353,12 @@ function fermerVendeur() {
 
 function init() {
     $('startQuizBtn').addEventListener('click', (e) => { e.stopPropagation(); entrerApplication(); demarrerQuiz(); });
-    $('homeQuizBtn').addEventListener('click', demarrerQuiz);
-    $('homeBtn').addEventListener('click', () => { afficherEcran('screen-home'); relancerMinuteur(); });
+    $('homeBtn').addEventListener('click', () => { retournerAccueil(); });
     $('vendorBtn').addEventListener('click', ouvrirVendeur);
     $('vendorCloseBtn').addEventListener('click', fermerVendeur);
     $('vendorModal').addEventListener('click', (e) => { if (e.target === $('vendorModal')) fermerVendeur(); });
     $('quizBackBtn').addEventListener('click', () => {
-      if (state.etape === 0) { afficherEcran('screen-home'); return; }
+      if (state.etape === 0) { retournerAccueil(); return; }
       state.etape -= 1;
       afficherQuestion();
     });
@@ -474,23 +367,10 @@ function init() {
       else afficherResultat();
     });
     $('restartBtn').addEventListener('click', demarrerQuiz);
-    $('resultFicheBtn').addEventListener('click', (e) => afficherFiche(e.currentTarget.dataset.fiche));
-    $('otherServiceBtn').addEventListener('click', (e) => afficherFiche(e.currentTarget.dataset.fiche));
-    $('ficheBackBtn').addEventListener('click', () => {
-      if (state.derniereReco) afficherEcran('screen-result');
-      else afficherEcran('screen-home');
-      relancerMinuteur();
-    });
-    document.querySelectorAll('[data-fiche]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        entrerApplication();
-        afficherFiche(btn.dataset.fiche);
-      });
-    });
-    // Toucher n'importe où sur l'écran de veille ouvre l'accueil.
+    // Toucher n'importe où sur l'écran de veille lance directement
+    // le questionnaire, une question par écran, jusqu'à la fin.
     $('idleScreen').addEventListener('click', (e) => {
-      if (!e.target.closest('button')) entrerApplication();
+      if (!e.target.closest('button')) { entrerApplication(); demarrerQuiz(); }
     });
     // Toute interaction relance le minuteur de 90 s.
     ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {

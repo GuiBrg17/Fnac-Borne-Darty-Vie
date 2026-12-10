@@ -22,9 +22,9 @@ est hors ligne. Aucune image : les icônes sont des SVG inline.
 ## Parcours
 
 1. **Écran de veille / accueil** — « Bonjour ! Besoin d'aide pour protéger
-   vos appareils ? » + bouton « Trouver le service fait pour moi » et
-   accès direct aux trois fiches.
-2. **Questionnaire (5 questions, une par écran)** — barre de progression,
+   vos appareils ? » + bouton « Trouver le service fait pour moi ».
+   Toucher l'écran lance directement le questionnaire.
+2. **Questionnaire (4 questions, une par écran, parcours linéaire)** — barre de progression,
    bouton retour, réponses tactiles très grandes :
    1. Qu'est-ce qui vous préoccupe le plus ? (panne / protéger ordinateur
       et téléphone / aide pour le numérique)
@@ -33,16 +33,12 @@ est hors ligne. Aucune image : les icônes sont des SVG inline.
       ordinateur/smartphone)
    3. Utilisez-vous Word, Excel, PowerPoint ou le stockage en ligne ?
    4. Pour vous seul ou pour toute la famille ?
-   5. Quel budget mensuel vous semble acceptable ?
-3. **Recommandation** — le service qui correspond, son prix, la formule
-   Darty Max adaptée si pertinent, et un argumentaire « Pourquoi vous en
-   auriez besoin » en 4 points concrets, plus un bouton « Voir aussi
-   l'autre service ».
-4. **Trois fiches argumentaires**, accessibles depuis l'accueil et depuis
-   la recommandation : « À quoi sert Darty Max ? », « À quoi sert Fnac Vie
-   Digitale seul ? », « À quoi sert Fnac Vie Digitale 365 ? » — chacune
-   avec : à quoi ça sert, pour qui, ce qui est inclus, ce qui n'est pas
-   inclus, prix.
+   3. **Recommandation (fin du parcours)** — le service qui correspond, son prix, la formule
+   Darty Max adaptée si pertinent, et l'explication « Pourquoi vous en
+   auriez besoin » en 4 points concrets, avec ce qui est inclus. C'est le
+   seul endroit où le service est expliqué : pas d'autre service proposé,
+   pas de fiche à consulter avant la fin.
+4. **Plus de fiches séparées** : l'explication du service recommandé est intégrée à l'écran de recommandation final.
 5. **Bouton « Appeler un vendeur »** visible partout (en-tête de
    l'application et fiches) : il affiche « Un vendeur arrive ! ».
 
@@ -97,5 +93,5 @@ décembre 2026).
 
 Créer un nouveau dépôt GitHub (par exemple `Fnac-Borne-Darty-Vie`), y pousser
 ces fichiers à la racine, puis les publier comme pour la borne Jeanne
-(GitHub Pages / Cloudflare Pages). Penser à incrémenter `?v=1` dans
-`index.html` à chaque mise à jour pour que les bornes rechargent les fichiers.
+(GitHub Pages / Cloudflare Pages). Penser à incrémenter `?v=3` dans
+`index.html` à chaque mise à jour pour que les bornes rechargent les fichiers. Version actuelle : v3 (parcours linéaire, sans question budget).
