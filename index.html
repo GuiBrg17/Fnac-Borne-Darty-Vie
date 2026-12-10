@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- Borne Darty Max & Fnac Vie Digitale — Fnac Jeanne d'Arc, Toulouse.
+     © 2026 Fnac. Tous droits réservés. Auteur : Guillaume Branger.
+     Inspirée de la borne d'accueil « Jeanne » (même esprit : écran de veille,
+     grosses touches tactiles, jaune/noir Fnac, retour accueil après inactivité).
+     Prix vérifiés le 9 décembre 2026 sur fnac.com et darty.com. -->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Darty Max &amp; Fnac Vie Digitale — Borne Fnac Jeanne d'Arc</title>
+<meta name="description" content="Trouvez le service fait pour vous : Darty Max ou Fnac Vie Digitale. Répondez à 5 questions et découvrez pourquoi ce service vous serait utile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="css/kiosk.css?v=2">
+<script type="module" src="js/app.js?v=2"></script>
+</head>
+<body class="is-idle">
+
+<!-- Icônes SVG inline (aucune image externe) -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 7.9 7.5 9.5 4.3-1.6 7.5-4.9 7.5-9.5v-6z"/><path d="m8.8 12 2.3 2.3 4.1-4.6"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="10.5" rx="1.5"/><path d="M2 19h20"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.8 3.2-6 6.5-6s6 2.2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.4.3 4.4 2 4.9 4.9"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9.5a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 5.5 4.5 12 11 18.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 11 8.5-7 8.5 7v9.5a1 1 0 0 1-1 1h-5v-6h-5v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-washer" viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6.5h4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.5h8L19 8v13.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-18a1 1 0 0 1 1-1z"/><path d="M13.5 2.5V8H19M8.5 12.5h7M8.5 16h7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+
+<!-- ============ ÉCRAN DE VEILLE / ACCUEIL ============ -->
+<section class="idle" id="idleScreen" aria-label="Accueil — touchez l'écran pour commencer">
+  <header class="idle-top">
+    <span class="logo-text" aria-label="Fnac">fnac</span>
+    <span class="store">Jeanne d'Arc · Toulouse</span>
+  </header>
+
+  <div class="idle-copy">
+    <p class="idle-hello">Bonjour&nbsp;!</p>
+    <h1 class="idle-title">Besoin d'aide pour protéger vos appareils&nbsp;?</h1>
+    <p class="idle-sub">Répondez à 5 petites questions&nbsp;: on vous montre le service fait pour vous, et pourquoi il vous serait utile.</p>
+  </div>
+
+  <div class="idle-cta-wrap">
+    <button type="button" class="btn btn-big btn-dark" id="startQuizBtn">
+      <svg aria-hidden="true"><use href="#i-shield"/></svg>
+      Trouver le service fait pour moi
+    </button>
+    <p class="idle-hint">2 minutes, sans inscription, sans engagement.</p>
+  </div>
+
+  <div class="idle-cards" role="group" aria-label="Voir les fiches des services">
+    <button type="button" class="idle-card" data-fiche="darty">
+      <svg aria-hidden="true"><use href="#i-wrench"/></svg>
+      <strong>À quoi sert Darty&nbsp;Max&nbsp;?</strong>
+      <span>Réparation illimitée de vos appareils</span>
+    </button>
+    <button type="button" class="idle-card" data-fiche="vie">
+      <svg aria-hidden="true"><use href="#i-shield"/></svg>
+      <strong>À quoi sert Fnac&nbsp;Vie&nbsp;Digitale&nbsp;?</strong>
+      <span>Protéger ordinateur et téléphone</span>
+    </button>
+    <button type="button" class="idle-card" data-fiche="vie365">
+      <svg aria-hidden="true"><use href="#i-doc"/></svg>
+      <strong>À quoi sert Fnac&nbsp;Vie&nbsp;365&nbsp;?</strong>
+      <span>En plus : Microsoft&nbsp;365 et Copilot</span>
+    </button>
+  </div>
+
+  <div class="idle-cta" aria-hidden="true"><span class="idle-cta-dot"></span>Touchez l'écran pour commencer</div>
+</section>
+
+<!-- ============ APPLICATION ============ -->
+<main class="app" id="appScreen" inert>
+  <header class="app-header">
+    <button type="button" class="logo-button" id="homeBtn" aria-label="Retour à l'accueil">
+      <span class="logo-text">fnac</span>
+    </button>
+    <p class="app-title">Darty Max &amp; Fnac Vie Digitale</p>
+    <button type="button" class="btn btn-vendor" id="vendorBtn">
+      <svg aria-hidden="true"><use href="#i-bell"/></svg>
+      Appeler un vendeur
+    </button>
+  </header>
+
+  <!-- Écran d'accueil de l'application (après la veille) -->
+  <section class="screen" id="screen-home" aria-label="Accueil">
+    <h1 class="screen-title">Protéger vos appareils, sans y penser</h1>
+    <p class="screen-sub">Deux services, un seul but : que vos appareils durent plus longtemps, et que vous ne restiez jamais bloqué.</p>
+    <div class="home-grid">
+      <button type="button" class="home-card home-card-primary" id="homeQuizBtn">
+        <svg aria-hidden="true"><use href="#i-shield"/></svg>
+        <strong>Trouver le service fait pour moi</strong>
+        <span>5 questions, 2 minutes, une recommandation claire</span>
+      </button>
+      <button type="button" class="home-card" data-fiche="darty">
+        <svg aria-hidden="true"><use href="#i-wrench"/></svg>
+        <strong>Darty Max</strong>
+        <span>À partir de 11,99&nbsp;€/mois — réparation illimitée</span>
+      </button>
+      <button type="button" class="home-card" data-fiche="vie">
+        <svg aria-hidden="true"><use href="#i-laptop"/></svg>
+        <strong>Fnac Vie Digitale</strong>
+        <span>À partir de 9,99&nbsp;€/mois — protection et aide</span>
+      </button>
+      <button type="button" class="home-card" data-fiche="vie365">
+        <svg aria-hidden="true"><use href="#i-doc"/></svg>
+        <strong>Fnac Vie Digitale 365</strong>
+        <span>À partir de 19,99&nbsp;€/mois — avec Microsoft&nbsp;365</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Questionnaire -->
+  <section class="screen" id="screen-quiz" hidden aria-label="Questionnaire">
+    <div class="quiz-top">
+      <button type="button" class="btn btn-ghost" id="quizBackBtn">
+        <svg aria-hidden="true"><use href="#i-back"/></svg>
+        Retour
+      </button>
+      <p class="quiz-step" id="quizStepLabel">Question 1 sur 5</p>
+    </div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" aria-label="Progression du questionnaire" id="quizProgress">
+      <div class="progress-fill" id="quizProgressFill"></div>
+    </div>
+    <h1 class="screen-title" id="quizQuestion"></h1>
+    <p class="screen-sub" id="quizHint"></p>
+    <div class="answers" id="quizAnswers"></div>
+    <div class="quiz-actions">
+      <button type="button" class="btn btn-dark btn-big" id="quizNextBtn" hidden>Continuer</button>
+    </div>
+  </section>
+
+  <!-- Recommandation -->
+  <section class="screen" id="screen-result" hidden aria-label="Votre recommandation" aria-live="polite">
+    <p class="result-kicker">Votre recommandation</p>
+    <h1 class="screen-title" id="resultTitle"></h1>
+    <p class="screen-sub" id="resultIntro"></p>
+
+    <article class="reco-card" id="recoCard">
+      <div class="reco-head">
+        <span class="reco-badge" id="recoBadge"></span>
+        <h2 id="recoName"></h2>
+        <p class="reco-price"><strong id="recoPrice"></strong> <span id="recoPriceNote"></span></p>
+      </div>
+      <h3>Pourquoi vous en auriez besoin</h3>
+      <ul class="reco-why" id="recoWhy"></ul>
+      <h3>Ce qui est inclus</h3>
+      <ul class="reco-included" id="recoIncluded"></ul>
+      <p class="reco-notice" id="recoNotice"></p>
+    </article>
+
+    <div class="result-actions">
+      <button type="button" class="btn btn-dark btn-big" id="otherServiceBtn">Voir aussi l'autre service</button>
+      <button type="button" class="btn btn-ghost btn-big" id="resultFicheBtn">Voir la fiche complète</button>
+      <button type="button" class="btn btn-ghost btn-big" id="restartBtn">Refaire le questionnaire</button>
+    </div>
+  </section>
+
+  <!-- Fiche détaillée -->
+  <section class="screen" id="screen-fiche" hidden aria-label="Fiche du service">
+    <div class="quiz-top">
+      <button type="button" class="btn btn-ghost" id="ficheBackBtn">
+        <svg aria-hidden="true"><use href="#i-back"/></svg>
+        Retour
+      </button>
+    </div>
+    <article class="fiche" id="ficheContent"></article>
+  </section>
+
+  <footer class="app-footer">
+    Prix vérifiés le 9 décembre 2026 sur fnac.com et darty.com.
+    Tarifs annuels à confirmer en magasin.
+    Retour automatique à l'accueil après 90 secondes sans toucher l'écran.
+  </footer>
+</main>
+
+<!-- Appel vendeur -->
+<div class="modal" id="vendorModal" hidden role="dialog" aria-modal="true" aria-labelledby="vendorTitle">
+  <div class="modal-card">
+    <svg aria-hidden="true" class="modal-icon"><use href="#i-bell"/></svg>
+    <h2 id="vendorTitle">Un vendeur arrive&nbsp;!</h2>
+    <p>Restez devant la borne, un vendeur du magasin vient vous aider pour votre abonnement.</p>
+    <button type="button" class="btn btn-dark btn-big" id="vendorCloseBtn">C'est bon, merci</button>
+  </div>
+</div>
+
+</body>
+</html>
