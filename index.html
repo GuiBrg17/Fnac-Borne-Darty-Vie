@@ -9,12 +9,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Darty Max &amp; Fnac Vie Digitale — Borne Fnac Jeanne d'Arc</title>
-<meta name="description" content="Trouvez le service fait pour vous : Darty Max ou Fnac Vie Digitale. Répondez à 10 questions, une par une, et découvrez à la fin pourquoi ce service vous serait utile.">
+<meta name="description" content="Trouvez le service fait pour vous : Darty Max ou Fnac Vie Digitale. Répondez à quelques questions, une par une, et découvrez à la fin pourquoi ce service vous serait utile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="css/kiosk.css?v=4">
-<script type="module" src="js/app.js?v=4"></script>
+<link rel="stylesheet" href="css/kiosk.css?v=5">
+<script type="module" src="js/app.js?v=5"></script>
 </head>
 <body class="is-idle">
 
@@ -44,7 +44,7 @@
   <div class="idle-copy">
     <p class="idle-hello">Bonjour&nbsp;!</p>
     <h1 class="idle-title">Besoin d'aide pour protéger vos appareils&nbsp;?</h1>
-    <p class="idle-sub">Répondez à 10 petites questions, une par une&nbsp;: à la fin, on vous montre le service fait pour vous, et pourquoi il vous serait utile.</p>
+    <p class="idle-sub">Répondez à quelques questions, une par une&nbsp;: à la fin, on vous montre le service fait pour vous, et pourquoi il vous serait utile.</p>
   </div>
 
   <div class="idle-cta-wrap">
@@ -52,7 +52,7 @@
       <svg aria-hidden="true"><use href="#i-shield"/></svg>
       Trouver le service fait pour moi
     </button>
-    <p class="idle-hint">3 minutes, sans inscription, sans engagement.</p>
+    <p class="idle-hint">2 minutes, sans inscription, sans engagement.</p>
   </div>
 
   <div class="idle-cta" aria-hidden="true"><span class="idle-cta-dot"></span>Touchez l'écran pour commencer</div>
@@ -65,10 +65,6 @@
       <span class="logo-text">fnac</span>
     </button>
     <p class="app-title">Darty Max &amp; Fnac Vie Digitale</p>
-    <button type="button" class="btn btn-vendor" id="vendorBtn">
-      <svg aria-hidden="true"><use href="#i-bell"/></svg>
-      Appeler un vendeur
-    </button>
   </header>
 
   <!-- Questionnaire : parcours linéaire, une question par écran -->
@@ -78,9 +74,8 @@
         <svg aria-hidden="true"><use href="#i-back"/></svg>
         Retour
       </button>
-      <p class="quiz-step" id="quizStepLabel">Question 1 sur 10</p>
     </div>
-    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" aria-label="Progression du questionnaire" id="quizProgress">
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" aria-label="Progression du questionnaire" id="quizProgress">
       <div class="progress-fill" id="quizProgressFill"></div>
     </div>
     <h1 class="screen-title" id="quizQuestion"></h1>
@@ -121,16 +116,6 @@
     Retour automatique à l'accueil après 90 secondes sans toucher l'écran.
   </footer>
 </main>
-
-<!-- Appel vendeur -->
-<div class="modal" id="vendorModal" hidden role="dialog" aria-modal="true" aria-labelledby="vendorTitle">
-  <div class="modal-card">
-    <svg aria-hidden="true" class="modal-icon"><use href="#i-bell"/></svg>
-    <h2 id="vendorTitle">Un vendeur arrive&nbsp;!</h2>
-    <p>Restez devant la borne, un vendeur du magasin vient vous aider pour votre abonnement.</p>
-    <button type="button" class="btn btn-dark btn-big" id="vendorCloseBtn">C'est bon, merci</button>
-  </div>
-</div>
 
 </body>
 </html>

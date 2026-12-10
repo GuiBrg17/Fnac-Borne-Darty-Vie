@@ -58,8 +58,14 @@ export const SERVICES = {
   },
 };
 
-export const QUESTIONS = [
-  {
+/* ---------- Les 2 parcours ----------
+   La 1re question détermine le parcours : une cliente qui veut se
+   protéger contre une panne ne suit QUE les questions Darty Max,
+   une cliente qui veut protéger son numérique ne suit QUE les
+   questions Fnac Vie. On ne demande jamais à une cliente Fnac Vie
+   si elle a un frigo, ni l'inverse. */
+
+export const QUESTION_DEPART =   {
     id: 'preoccupation',
     titre: 'Qu’est-ce qui vous préoccupe le plus ?',
     indice: 'Choisissez la réponse la plus proche de votre situation.',
@@ -69,7 +75,9 @@ export const QUESTIONS = [
       { id: 'proteger', label: 'Protéger mon ordinateur et mon téléphone', sub: 'Virus, arnaques, mots de passe…', icon: 'i-shield' },
       { id: 'aide', label: 'Être aidé pour le numérique au quotidien', sub: 'Un expert qui m’explique, en magasin ou à distance.', icon: 'i-users' },
     ],
-  },
+  }
+
+export const PARCOURS_DARTY = [
   {
     id: 'appareils',
     titre: 'Quels appareils avez-vous à la maison ?',
@@ -115,7 +123,10 @@ export const QUESTIONS = [
       { id: 'moyen', label: 'Entre 2 et 5 ans', sub: 'Ni neufs, ni très vieux.', icon: 'i-washer' },
       { id: 'recent', label: 'Moins de 2 ans', sub: 'Presque tout est récent.', icon: 'i-check' },
     ],
-  },
+  }
+];
+
+export const PARCOURS_VIE = [
   {
     id: 'arnaques',
     titre: 'Avez-vous déjà reçu un message ou un appel suspect ?',
@@ -171,7 +182,17 @@ export const QUESTIONS = [
       { id: 'famille', label: 'Pour toute la famille', sub: 'Jusqu’à 6 personnes avec la formule Famille.', icon: 'i-users' },
     ],
   },
+
 ];
+
+// Liste plate de toutes les questions (pour les tests et références).
+export const QUESTIONS = [QUESTION_DEPART, ...PARCOURS_DARTY, ...PARCOURS_VIE];
+
+/** Le parcours suivi, selon la réponse à la 1re question. */
+export function parcoursPour(reponses) {
+  const suite = reponses.preoccupation === 'panne' ? PARCOURS_DARTY : PARCOURS_VIE;
+  return [QUESTION_DEPART, ...suite];
+}
 
 const LABELS_APPAREILS = {
   gros: 'gros électroménager',
@@ -228,9 +249,10 @@ export function calculerRecommandation(r) {
   if (r.foyer === 'famille') vieFormule = 'famille';
   else if (r.bureautique === 'souvent') vieFormule = 'perso';
 
-  let primaire = 'vie';
-  if (scoreDarty > scoreVie) primaire = 'darty';
-  else if (scoreDarty === scoreVie) primaire = r.preoccupation === 'panne' ? 'darty' : 'vie';
+  // Le service est déterminé par le parcours suivi : la 1re question
+  // a déjà tranché entre Darty Max (panne) et Fnac Vie (protection / aide).
+  // Les scores ne servent plus qu'à titre indicatif.
+  const primaire = r.preoccupation === 'panne' ? 'darty' : 'vie';
 
   const pourquoi = [];
   // Un point personnalisé, lié à ce que la cliente a répondu.
@@ -292,7 +314,7 @@ export function calculerRecommandation(r) {
 /* ---------- Application (navigateur uniquement) ---------- */
 
 const IDLE_DELAY_MS = 90 * 1000;
-const state = { reponses: {}, etape: 0, derniereReco: null };
+const state = { reponses: {}, etape: 0, parcours: [QUESTION_DEPART], derniereReco: null };
 let idleTimer = null;
 
 function $(id) { return document.getElementById(id); }
@@ -317,7 +339,6 @@ function retournerAccueil() {
   document.body.classList.add('is-idle');
   document.body.classList.remove('is-app');
   $('appScreen').inert = true;
-  $('vendorModal').hidden = true;
 }
 
 function relancerMinuteur() {
@@ -329,16 +350,18 @@ function relancerMinuteur() {
 function demarrerQuiz() {
   state.reponses = {};
   state.etape = 0;
+  state.parcours = [QUESTION_DEPART];
   afficherEcran('screen-quiz');
   afficherQuestion();
   relancerMinuteur();
 }
 
 function afficherQuestion() {
-  const q = QUESTIONS[state.etape];
-  $('quizStepLabel').textContent = `Question ${state.etape + 1} sur ${QUESTIONS.length}`;
+  const q = state.parcours[state.etape];
+  const total = state.parcours.length;
+  $('quizProgress').setAttribute('aria-valuemax', String(total));
   $('quizProgress').setAttribute('aria-valuenow', String(state.etape + 1));
-  $('quizProgressFill').style.width = `${((state.etape + 1) / QUESTIONS.length) * 100}%`;
+  $('quizProgressFill').style.width = `${((state.etape + 1) / total) * 100}%`;
   $('quizQuestion').textContent = q.titre;
   $('quizHint').textContent = q.indice;
   $('quizBackBtn').style.visibility = state.etape === 0 ? 'hidden' : 'visible';
@@ -378,8 +401,15 @@ function choisirReponse(q, opt, btn) {
     btn.setAttribute('aria-pressed', String(sel.has(opt.id)));
     $('quizNextBtn').hidden = sel.size === 0;
   } else {
+    // Si la cliente change sa 1re réponse, on efface les réponses du
+    // parcours précédent pour ne pas mélanger Darty Max et Fnac Vie.
+    if (q.id === 'preoccupation' && state.reponses.preoccupation && state.reponses.preoccupation !== opt.id) {
+      [...PARCOURS_DARTY, ...PARCOURS_VIE].forEach((qq) => { delete state.reponses[qq.id]; });
+    }
     state.reponses[q.id] = opt.id;
-    if (state.etape < QUESTIONS.length - 1) {
+    // Après la 1re question, on bascule sur le bon parcours.
+    if (state.etape === 0) state.parcours = parcoursPour(state.reponses);
+    if (state.etape < state.parcours.length - 1) {
       state.etape += 1;
       afficherQuestion();
     } else {
@@ -429,31 +459,18 @@ function afficherResultat() {
   relancerMinuteur();
 }
 
-function ouvrirVendeur() {
-  $('vendorModal').hidden = false;
-  $('vendorCloseBtn').focus();
-}
-
-function fermerVendeur() {
-  $('vendorModal').hidden = true;
-  relancerMinuteur();
-}
-
 /* ---------- Branchements (navigateur uniquement) ---------- */
 
 function init() {
     $('startQuizBtn').addEventListener('click', (e) => { e.stopPropagation(); entrerApplication(); demarrerQuiz(); });
     $('homeBtn').addEventListener('click', () => { retournerAccueil(); });
-    $('vendorBtn').addEventListener('click', ouvrirVendeur);
-    $('vendorCloseBtn').addEventListener('click', fermerVendeur);
-    $('vendorModal').addEventListener('click', (e) => { if (e.target === $('vendorModal')) fermerVendeur(); });
     $('quizBackBtn').addEventListener('click', () => {
       if (state.etape === 0) { retournerAccueil(); return; }
       state.etape -= 1;
       afficherQuestion();
     });
     $('quizNextBtn').addEventListener('click', () => {
-      if (state.etape < QUESTIONS.length - 1) { state.etape += 1; afficherQuestion(); }
+      if (state.etape < state.parcours.length - 1) { state.etape += 1; afficherQuestion(); }
       else afficherResultat();
     });
     $('restartBtn').addEventListener('click', demarrerQuiz);
