@@ -86,6 +86,7 @@ export const PARCOURS_DARTY = [
       { id: 'gros', label: 'Gros électroménager', sub: 'Machine à laver, frigo, four, lave-vaisselle.', icon: 'i-washer' },
       { id: 'tv', label: 'TV et son', sub: 'Téléviseur, barre de son, enceintes.', icon: 'i-tv' },
       { id: 'petit', label: 'Petit électroménager', sub: 'Aspirateur, cafetière, robot…', icon: 'i-wrench' },
+      { id: 'ordi', label: 'Ordinateur', sub: 'Ordinateur portable ou de bureau, tablette.', icon: 'i-laptop' },
       { id: 'photo', label: 'Photo et multimédia', sub: 'Appareil photo, console de jeu, home cinéma.', icon: 'i-laptop' },
     ],
   },
@@ -196,6 +197,7 @@ const LABELS_APPAREILS = {
   gros: 'gros électroménager',
   tv: 'TV',
   petit: 'petit électroménager',
+  ordi: 'ordinateur',
   photo: 'photo et multimédia',
 };
 
@@ -204,7 +206,7 @@ const LABELS_APPAREILS = {
 export function calculerRecommandation(r) {
   const appareils = Array.isArray(r.appareils) ? r.appareils : [];
   const a = new Set(appareils);
-  const aAppareil = ['gros', 'tv', 'petit', 'photo'].filter((x) => a.has(x));
+  const aAppareil = ['gros', 'tv', 'petit', 'ordi', 'photo'].filter((x) => a.has(x));
 
   let scoreDarty = 0;
   let scoreVie = 0;
@@ -231,7 +233,7 @@ export function calculerRecommandation(r) {
 
   // Formule Darty Max adaptée aux appareils déclarés.
   let dartyFormule = 'essentiel';
-  if (a.has('photo') && (a.has('gros') || a.has('tv') || a.has('petit'))) dartyFormule = 'integral';
+  if ((a.has('photo') || a.has('ordi')) && (a.has('gros') || a.has('tv') || a.has('petit') || (a.has('photo') && a.has('ordi')))) dartyFormule = 'integral';
   else if (a.has('gros') && a.has('petit') && a.has('tv')) dartyFormule = 'evolution';
   else if (a.has('gros') && a.has('tv')) dartyFormule = 'essentiel-plus';
   const univers =

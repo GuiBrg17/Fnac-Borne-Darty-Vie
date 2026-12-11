@@ -31,7 +31,8 @@ est hors ligne. Aucune image : les icônes sont des SVG inline.
    ou protéger son ordinateur et son téléphone) détermine le parcours, et
    ensuite on ne pose QUE les questions de ce service-là :
    - **Parcours Darty Max** (la cliente craint une panne) : quels appareils
-     à la maison (choix multiples), un appareil est-il déjà tombé en panne ?,
+     à la maison (choix multiples, dont Ordinateur — portable ou de bureau,
+     tablette — mais pas de smartphone), un appareil est-il déjà tombé en panne ?,
      vos appareils sont-ils encore sous garantie ?, quel âge ont-ils ?
    - **Parcours Fnac Vie Digitale** (la cliente veut protéger son numérique) :
      message ou appel suspect reçu ?, bloqué avec son ordinateur ou téléphone ?,
@@ -101,5 +102,5 @@ décembre 2026).
 Le site est publié avec GitHub Pages, à la racine de la branche `main` du dépôt
 `GuiBrg17/Fnac-Borne-Darty-Vie` : https://guibrg17.github.io/Fnac-Borne-Darty-Vie/
 
-Penser à incrémenter `?v=7` dans `index.html` à chaque mise à jour pour que
-les bornes rechargent les fichiers. Version actuelle : v7 (« Ordinateur et smartphone » retiré des appareils du parcours Darty Max, qui ne couvre pas les smartphones).
+Penser à incrémenter `?v=8` dans `index.html` à chaque mise à jour pour que
+les bornes rechargent les fichiers. Version actuelle : v8 (« Ordinateur » remis dans les appareils du parcours Darty Max, sans le smartphone — Darty Max Intégral couvre l'univers Multimédia, ordinateur et tablette compris, hors smartphones).
