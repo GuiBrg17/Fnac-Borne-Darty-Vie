@@ -125,19 +125,20 @@ svg { width: 1.4rem; height: 1.4rem; flex: none; fill: none; stroke: currentColo
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.4rem;
+  gap: 1.8rem;
   padding: 2rem 1rem;
   border: 0;
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
   text-align: center;
 }
-.choix-darty { background: #e21013; }
-.choix-vie { background: #0b84d8; border-left: 0.2rem solid var(--paper); }
-.choix-logo-img { width: clamp(6rem, 16vw, 11rem); height: auto; }
-.choix-logo { font-size: clamp(1.9rem, 4.2vw, 3.4rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
-.choix-logo strong { font-weight: 900; }
-.choix-logo-vie strong { color: #ffc400; }
-.choix-promise { font-size: clamp(1.25rem, 2.4vw, 1.9rem); font-weight: 700; line-height: 1.2; color: rgba(255, 255, 255, 0.92); }
+.choix-vie { border-left: 0.15rem solid var(--line); }
+.choix-darty:active { background: #fff3f3; }
+.choix-vie:active { background: #eef7fe; }
+.choix-logo-img { width: min(80%, 27rem); height: auto; }
+.choix-promise { font-size: clamp(1.25rem, 2.4vw, 1.9rem); font-weight: 800; line-height: 1.2; }
+.choix-darty .choix-promise { color: #d90429; }
+.choix-vie .choix-promise { color: #0b84d8; }
 .idle-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
