@@ -97,7 +97,7 @@ svg { width: 1.4rem; height: 1.4rem; flex: none; fill: none; stroke: currentColo
   position: fixed;
   z-index: 6;
   inset: 0;
-  display: flex;
+  background: var(--paper);
   transition: opacity 0.6s ease, visibility 0.6s;
 }
 .is-app .idle { opacity: 0; visibility: hidden; }
@@ -117,67 +117,47 @@ svg { width: 1.4rem; height: 1.4rem; flex: none; fill: none; stroke: currentColo
 .idle-hint { margin: 0; font-size: 1.1rem; color: var(--ink-3); text-align: center; }
 
 /* Choix du service, façon sélection de personnage, très minimaliste :
-   Darty Max à gauche, Fnac Vie Digitale à droite, chacun une moitié
-   d'écran de haut en bas. Juste le logo et une promesse. */
+   plein écran séparé en diagonale, Darty Max sur fond rouge à gauche,
+   Fnac Vie Digitale sur fond bleu à droite, fin liseré blanc entre
+   les deux. Logos officiels dans une carte blanche pour rester
+   lisibles sur les fonds de couleur. */
 .choix-panneau {
-  flex: 1;
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1.8rem;
-  padding: 2rem 1rem;
   border: 0;
-  background: var(--paper);
-  color: var(--ink);
+  color: var(--paper);
   text-align: center;
 }
-.choix-vie { border-left: 0.15rem solid var(--line); }
-.choix-darty:active { background: #fff3f3; }
-.choix-vie:active { background: #eef7fe; }
-.choix-logo-img { width: min(80%, 27rem); height: auto; }
-.choix-promise { font-size: clamp(1.25rem, 2.4vw, 1.9rem); font-weight: 800; line-height: 1.2; }
-.choix-darty .choix-promise { color: #d90429; }
-.choix-vie .choix-promise { color: #0b84d8; }
-.idle-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: auto;
+.choix-darty {
+  background: #e21013;
+  clip-path: polygon(0 0, 59% 0, 39% 100%, 0 100%);
+  justify-content: flex-start;
+  padding-left: 4vw;
 }
-.idle-card {
+.choix-vie {
+  background: #0b84d8;
+  clip-path: polygon(60.5% 0, 100% 0, 100% 100%, 40.5% 100%);
+  justify-content: flex-end;
+  padding-right: 4vw;
+}
+.choix-contenu {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.45rem;
-  text-align: left;
-  padding: 1.3rem 1.4rem;
-  border-radius: var(--radius-xl);
-  border: 0.15rem solid var(--ink);
-  background: var(--paper);
-  min-height: 8.5rem;
-}
-.idle-card svg { width: 2rem; height: 2rem; }
-.idle-card strong { font-size: 1.3rem; line-height: 1.2; }
-.idle-card span { font-size: 1.05rem; color: var(--text-muted); }
-.idle-cta {
-  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.8rem;
-  padding: 0.9rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 1.25rem;
-  font-weight: 700;
+  gap: 1.6rem;
+  width: min(40vw, 27rem);
 }
-.idle-cta-dot {
-  width: 0.9rem; height: 0.9rem; border-radius: 50%;
-  background: var(--yellow);
-  animation: pulse 1.6s ease-in-out infinite;
+.choix-carte {
+  display: block;
+  width: 100%;
+  padding: 1.5rem 1.7rem;
+  border-radius: var(--radius-xl);
+  background: var(--paper);
 }
-@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.6; } }
+.choix-logo-img { width: 100%; height: auto; display: block; }
+.choix-promise { font-size: clamp(1.25rem, 2.4vw, 1.9rem); font-weight: 800; line-height: 1.2; }
 
 /* ================= Application ================= */
 .app {
@@ -413,7 +393,8 @@ svg { width: 1.4rem; height: 1.4rem; flex: none; fill: none; stroke: currentColo
   .result-actions .btn, .fiche .fiche-cta .btn { width: 100%; }
   .fuite-test { flex-direction: column; text-align: left; }
   .fuite-qr { width: min(17rem, 70vw); }
-  .choix-panneau { gap: 0.9rem; padding: 1.2rem 0.6rem; }
+  .choix-contenu { width: 42vw; gap: 1rem; }
+  .choix-carte { padding: 1rem 1.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
