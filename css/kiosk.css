@@ -101,7 +101,6 @@ svg { width: 1.4rem; height: 1.4rem; flex: none; fill: none; stroke: currentColo
   flex-direction: column;
   gap: 1.6rem;
   padding: 3.5vh 4vw;
-  cursor: pointer;
   transition: opacity 0.6s ease, visibility 0.6s;
 }
 .is-app .idle { opacity: 0; visibility: hidden; }
@@ -118,7 +117,39 @@ svg { width: 1.4rem; height: 1.4rem; flex: none; fill: none; stroke: currentColo
 }
 .idle-sub { margin: 0.9rem 0 0; font-size: 1.45rem; color: var(--ink-2); max-width: 46rem; }
 .idle-cta-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; }
-.idle-hint { margin: 0; font-size: 1.1rem; color: var(--ink-3); }
+.idle-hint { margin: 0; font-size: 1.1rem; color: var(--ink-3); text-align: center; }
+
+/* Choix du service, façon sélection de personnage :
+   Darty Max d'un côté, Fnac Vie Digitale de l'autre, plein écran. */
+.choix-services {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  min-height: 0;
+}
+.choix-panneau {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 2rem 1.6rem;
+  border: 0.2rem solid var(--ink);
+  border-radius: var(--radius-xl);
+  color: var(--paper);
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+.choix-panneau:active { transform: scale(0.985); }
+.choix-darty { background: #d90429; }
+.choix-vie { background: #0b84d8; }
+.choix-logo { font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+.choix-logo strong { font-weight: 900; }
+.choix-logo-vie strong { color: #ffc400; }
+.choix-panneau svg { width: 4.2rem; height: 4.2rem; stroke-width: 1.6; }
+.choix-promise { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 900; line-height: 1.15; }
+.choix-sub { font-size: 1.15rem; font-weight: 600; color: rgba(255, 255, 255, 0.85); }
 .idle-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -393,6 +424,9 @@ svg { width: 1.4rem; height: 1.4rem; flex: none; fill: none; stroke: currentColo
   .result-actions .btn, .fiche .fiche-cta .btn { width: 100%; }
   .fuite-test { flex-direction: column; text-align: left; }
   .fuite-qr { width: min(17rem, 70vw); }
+  .choix-services { grid-template-columns: 1fr; }
+  .choix-panneau { gap: 0.7rem; padding: 1.4rem 1.2rem; }
+  .choix-panneau svg { width: 3rem; height: 3rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

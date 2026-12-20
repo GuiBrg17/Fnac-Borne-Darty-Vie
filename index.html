@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-<link rel="stylesheet" href="css/kiosk.css?v=9">
-<script type="module" src="js/app.js?v=9"></script>
+<link rel="stylesheet" href="css/kiosk.css?v=10">
+<script type="module" src="js/app.js?v=10"></script>
 </head>
 <body class="is-idle">
 
@@ -34,28 +34,34 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 </svg>
 
-<!-- ============ ÉCRAN DE VEILLE / ACCUEIL ============ -->
-<section class="idle" id="idleScreen" aria-label="Accueil — touchez l'écran pour commencer">
+<!-- ============ ÉCRAN DE CHOIX (façon sélection de personnage) ============
+     Deux panneaux plein écran : Darty Max d'un côté, Fnac Vie Digitale
+     de l'autre. Toucher un panneau lance directement le questionnaire
+     de ce service, et uniquement celui-là. -->
+<section class="idle" id="idleScreen" aria-label="Choisissez le service à découvrir">
   <header class="idle-top">
     <span class="logo-text" aria-label="Fnac">fnac</span>
     <span class="store">Jeanne d'Arc · Toulouse</span>
   </header>
 
-  <div class="idle-copy">
-    <p class="idle-hello">Bonjour&nbsp;!</p>
-    <h1 class="idle-title">Besoin d'aide pour protéger vos appareils&nbsp;?</h1>
-    <p class="idle-sub">Répondez à quelques questions, une par une&nbsp;: à la fin, on vous montre le service fait pour vous, et pourquoi il vous serait utile.</p>
-  </div>
+  <h1 class="idle-title">Bonjour&nbsp;! Que voulez-vous protéger&nbsp;?</h1>
 
-  <div class="idle-cta-wrap">
-    <button type="button" class="btn btn-big btn-dark" id="startQuizBtn">
-      <svg aria-hidden="true"><use href="#i-shield"/></svg>
-      Trouver le service fait pour moi
+  <div class="choix-services">
+    <button type="button" class="choix-panneau choix-darty" id="choixDartyBtn">
+      <span class="choix-logo">darty <strong>MAX</strong></span>
+      <svg aria-hidden="true"><use href="#i-wrench"/></svg>
+      <span class="choix-promise">Une panne d'appareil&nbsp;?<br>Réparation illimitée à la maison.</span>
+      <span class="choix-sub">Machine à laver, TV, frigo, ordinateur…</span>
     </button>
-    <p class="idle-hint">2 minutes, sans inscription, sans engagement.</p>
+    <button type="button" class="choix-panneau choix-vie" id="choixVieBtn">
+      <span class="choix-logo choix-logo-vie"><strong>FNAC</strong> Vie Digitale</span>
+      <svg aria-hidden="true"><use href="#i-shield"/></svg>
+      <span class="choix-promise">Protéger votre ordinateur<br>et votre téléphone.</span>
+      <span class="choix-sub">Virus, arnaques, mots de passe, fuites de données…</span>
+    </button>
   </div>
 
-  <div class="idle-cta" aria-hidden="true"><span class="idle-cta-dot"></span>Touchez l'écran pour commencer</div>
+  <p class="idle-hint">Touchez un service pour commencer · 2 minutes, sans inscription, sans engagement.</p>
 </section>
 
 <!-- ============ APPLICATION ============ -->
@@ -83,6 +89,38 @@
     <div class="answers" id="quizAnswers"></div>
     <div class="quiz-actions">
       <button type="button" class="btn btn-dark btn-big" id="quizNextBtn" hidden>Continuer</button>
+    </div>
+  </section>
+
+
+  <!-- Test gratuit F-Secure, dans le parcours Fnac Vie (après les mots de passe).
+       Le client scanne le QR code avec son smartphone : le test se fait sur
+       son téléphone, la borne reste sur le questionnaire et l'attend ici.
+       https://idtheftscanner.f-secure.com/idp/77710 -->
+  <section class="screen" id="screen-fuite" hidden aria-label="Test gratuit : votre email a-t-il déjà fuité ?">
+    <div class="quiz-top">
+      <button type="button" class="btn btn-ghost" id="fuiteBackBtn">
+        <svg aria-hidden="true"><use href="#i-back"/></svg>
+        Retour
+      </button>
+    </div>
+    <p class="result-kicker">Test gratuit F-Secure</p>
+    <h1 class="screen-title">Savez-vous si votre email a déjà fuité&nbsp;?</h1>
+    <p class="screen-sub">Vérifiez-le tout de suite, gratuitement, depuis votre smartphone. La borne vous attend ici, vous reprendrez le questionnaire juste après.</p>
+    <article class="fuite-test">
+      <div class="fuite-copy">
+        <h2>Testez instantanément votre identité numérique</h2>
+        <ol class="fuite-steps">
+          <li><strong>Scannez ce QR code</strong> depuis votre smartphone</li>
+          <li><strong>Renseignez votre email</strong> — vos informations ne seront pas conservées</li>
+          <li><strong>Recevez votre rapport personnel</strong> directement sur votre email</li>
+        </ol>
+        <p class="fuite-link">Avec <strong>Ma Protection</strong>, incluse dans Fnac Vie Digitale, vous êtes ensuite alerté dès qu’une nouvelle fuite de données vous concerne.</p>
+      </div>
+      <div class="fuite-qr"><svg role="img" aria-label="QR code du test gratuit F-Secure : votre email a-t-il déjà fuité ?" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 296" class="fuite-qr-svg"><g transform="scale(8)"><path fill="#fff" d="M0 0h37v37h-37z"/><path stroke="#111" d="M2 2.5h7m4 0h2m2 0h2m2 0h2m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h2m2 0h2m5 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m5 0h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m2 0h2m1 0h1m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h2m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-22 1h1m2 0h1m2 0h1m2 0h1m3 0h1m-24 1h3m1 0h2m4 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m6 0h2m-30 1h4m2 0h2m1 0h2m2 0h2m1 0h6m2 0h2m1 0h4m-33 1h1m1 0h3m1 0h2m5 0h5m2 0h1m1 0h2m1 0h5m1 0h2m-33 1h1m1 0h2m1 0h1m2 0h3m1 0h2m2 0h1m3 0h1m1 0h1m4 0h1m1 0h1m-30 1h3m1 0h1m1 0h4m1 0h1m1 0h2m3 0h3m1 0h3m2 0h3m1 0h2m-33 1h6m2 0h4m2 0h2m1 0h1m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m-30 1h1m1 0h4m1 0h1m1 0h1m4 0h1m1 0h3m3 0h1m1 0h1m2 0h2m-30 1h1m3 0h1m3 0h2m3 0h1m2 0h1m1 0h3m3 0h3m1 0h2m-31 1h3m3 0h3m1 0h1m1 0h2m3 0h2m1 0h3m2 0h2m1 0h3m-31 1h1m4 0h1m4 0h2m1 0h2m3 0h1m1 0h1m2 0h4m1 0h2m1 0h2m-33 1h1m1 0h2m2 0h2m4 0h1m3 0h1m4 0h1m2 0h5m1 0h1m-29 1h1m2 0h1m1 0h2m4 0h2m2 0h1m1 0h1m3 0h2m3 0h1m-29 1h2m2 0h3m2 0h1m1 0h4m5 0h3m4 0h1m1 0h2m-31 1h3m2 0h1m4 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1m-31 1h2m1 0h3m1 0h1m2 0h2m3 0h2m2 0h1m1 0h2m2 0h1m3 0h2m-32 1h1m1 0h1m3 0h1m2 0h1m2 0h2m1 0h1m3 0h1m2 0h2m2 0h3m-30 1h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h7m2 0h2m-25 1h1m2 0h2m1 0h2m3 0h1m1 0h1m2 0h1m3 0h2m-30 1h7m5 0h2m1 0h1m1 0h5m1 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h2m1 0h1m1 0h2m2 0h4m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m7 0h2m2 0h1m2 0h1m1 0h6m1 0h2m-32 1h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h3m8 0h1m3 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m2 0h2m1 0h2m1 0h1m-30 1h1m5 0h1m1 0h1m1 0h4m2 0h2m1 0h1m2 0h3m1 0h3m3 0h1m-33 1h7m3 0h1m2 0h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h3"/></g></svg></div>
+    </article>
+    <div class="result-actions">
+      <button type="button" class="btn btn-dark btn-big" id="fuiteNextBtn">Continuer le questionnaire</button>
     </div>
   </section>
 

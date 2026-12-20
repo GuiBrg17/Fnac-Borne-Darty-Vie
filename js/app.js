@@ -60,22 +60,12 @@ export const SERVICES = {
 };
 
 /* ---------- Les 2 parcours ----------
-   La 1re question détermine le parcours : une cliente qui veut se
-   protéger contre une panne ne suit QUE les questions Darty Max,
-   une cliente qui veut protéger son numérique ne suit QUE les
+   Le service est choisi sur l'écran de choix, façon sélection de
+   personnage : Darty Max d'un côté, Fnac Vie Digitale de l'autre.
+   Une cliente qui touche Darty Max ne suit QUE les questions
+   Darty Max, une cliente qui touche Fnac Vie ne suit QUE les
    questions Fnac Vie. On ne demande jamais à une cliente Fnac Vie
    si elle a un frigo, ni l'inverse. */
-
-export const QUESTION_DEPART =   {
-    id: 'preoccupation',
-    titre: 'Qu’est-ce qui vous préoccupe le plus ?',
-    indice: 'Choisissez la réponse la plus proche de votre situation.',
-    multiple: false,
-    options: [
-      { id: 'panne', label: 'Une panne d’appareil', sub: 'Machine à laver, TV, frigo… une panne, ça coûte cher à réparer.', icon: 'i-wrench' },
-      { id: 'proteger', label: 'Protéger mon ordinateur et mon téléphone', sub: 'Virus, arnaques, mots de passe…', icon: 'i-shield' },
-    ],
-  }
 
 export const PARCOURS_DARTY = [
   {
@@ -161,6 +151,12 @@ export const PARCOURS_VIE = [
     ],
   },
   {
+    // Écran test gratuit F-Secure : le client scanne le QR code avec son
+    // smartphone, la borne reste sur le questionnaire et l'attend.
+    id: 'fuite',
+    type: 'test',
+  },
+  {
     id: 'bureautique',
     titre: 'Utilisez-vous Word, Excel, PowerPoint ou le stockage en ligne ?',
     indice: 'Par exemple pour écrire des documents, faire des tableaux ou garder des photos en ligne.',
@@ -185,13 +181,12 @@ export const PARCOURS_VIE = [
 
 ];
 
-// Liste plate de toutes les questions (pour les tests et références).
-export const QUESTIONS = [QUESTION_DEPART, ...PARCOURS_DARTY, ...PARCOURS_VIE];
+// Liste plate de toutes les étapes (pour les tests et références).
+export const QUESTIONS = [...PARCOURS_DARTY, ...PARCOURS_VIE];
 
-/** Le parcours suivi, selon la réponse à la 1re question. */
+/** Le parcours suivi, selon le service choisi sur l'écran de choix. */
 export function parcoursPour(reponses) {
-  const suite = reponses.preoccupation === 'panne' ? PARCOURS_DARTY : PARCOURS_VIE;
-  return [QUESTION_DEPART, ...suite];
+  return reponses.preoccupation === 'panne' ? PARCOURS_DARTY : PARCOURS_VIE;
 }
 
 const LABELS_APPAREILS = {
@@ -312,13 +307,16 @@ export function calculerRecommandation(r) {
 /* ---------- Application (navigateur uniquement) ---------- */
 
 const IDLE_DELAY_MS = 90 * 1000;
-const state = { reponses: {}, etape: 0, parcours: [QUESTION_DEPART], derniereReco: null };
+// Sur l'écran test F-Secure, on laisse le temps de scanner et de
+// renseigner son email sur son smartphone avant de revenir à l'accueil.
+const IDLE_DELAY_FUITE_MS = 3 * 60 * 1000;
+const state = { reponses: {}, etape: 0, parcours: [], derniereReco: null };
 let idleTimer = null;
 
 function $(id) { return document.getElementById(id); }
 
 function afficherEcran(id) {
-  ['screen-quiz', 'screen-result'].forEach((s) => {
+  ['screen-quiz', 'screen-fuite', 'screen-result'].forEach((s) => {
     $(s).hidden = s !== id;
   });
 }
@@ -342,16 +340,45 @@ function retournerAccueil() {
 function relancerMinuteur() {
   clearTimeout(idleTimer);
   if (!document.body.classList.contains('is-app')) return;
-  idleTimer = setTimeout(retournerAccueil, IDLE_DELAY_MS);
+  const etapeActuelle = state.parcours[state.etape];
+  const delai = etapeActuelle && etapeActuelle.type === 'test' ? IDLE_DELAY_FUITE_MS : IDLE_DELAY_MS;
+  idleTimer = setTimeout(retournerAccueil, delai);
 }
 
-function demarrerQuiz() {
-  state.reponses = {};
+function demarrerParcours(service) {
+  // Le panneau touché sur l'écran de choix détermine tout le parcours :
+  // Darty Max uniquement, ou Fnac Vie uniquement, jamais les deux.
+  state.reponses = { preoccupation: service === 'darty' ? 'panne' : 'proteger' };
   state.etape = 0;
-  state.parcours = [QUESTION_DEPART];
-  afficherEcran('screen-quiz');
-  afficherQuestion();
-  relancerMinuteur();
+  state.parcours = parcoursPour(state.reponses);
+  afficherEtape();
+}
+
+/** Affiche l'étape courante : question ou écran test F-Secure. */
+function afficherEtape() {
+  const q = state.parcours[state.etape];
+  if (q && q.type === 'test') {
+    afficherEcran('screen-fuite');
+    relancerMinuteur();
+  } else {
+    afficherEcran('screen-quiz');
+    afficherQuestion();
+  }
+}
+
+function etapeSuivante() {
+  if (state.etape < state.parcours.length - 1) {
+    state.etape += 1;
+    afficherEtape();
+  } else {
+    afficherResultat();
+  }
+}
+
+function etapePrecedente() {
+  if (state.etape === 0) { retournerAccueil(); return; }
+  state.etape -= 1;
+  afficherEtape();
 }
 
 function afficherQuestion() {
@@ -362,7 +389,7 @@ function afficherQuestion() {
   $('quizProgressFill').style.width = `${((state.etape + 1) / total) * 100}%`;
   $('quizQuestion').textContent = q.titre;
   $('quizHint').textContent = q.indice;
-  $('quizBackBtn').style.visibility = state.etape === 0 ? 'hidden' : 'visible';
+  $('quizBackBtn').style.visibility = 'visible';
   $('quizNextBtn').hidden = !q.multiple;
 
   const box = $('quizAnswers');
@@ -399,20 +426,8 @@ function choisirReponse(q, opt, btn) {
     btn.setAttribute('aria-pressed', String(sel.has(opt.id)));
     $('quizNextBtn').hidden = sel.size === 0;
   } else {
-    // Si la cliente change sa 1re réponse, on efface les réponses du
-    // parcours précédent pour ne pas mélanger Darty Max et Fnac Vie.
-    if (q.id === 'preoccupation' && state.reponses.preoccupation && state.reponses.preoccupation !== opt.id) {
-      [...PARCOURS_DARTY, ...PARCOURS_VIE].forEach((qq) => { delete state.reponses[qq.id]; });
-    }
     state.reponses[q.id] = opt.id;
-    // Après la 1re question, on bascule sur le bon parcours.
-    if (state.etape === 0) state.parcours = parcoursPour(state.reponses);
-    if (state.etape < state.parcours.length - 1) {
-      state.etape += 1;
-      afficherQuestion();
-    } else {
-      afficherResultat();
-    }
+    etapeSuivante();
   }
   relancerMinuteur();
 }
@@ -463,23 +478,16 @@ function afficherResultat() {
 /* ---------- Branchements (navigateur uniquement) ---------- */
 
 function init() {
-    $('startQuizBtn').addEventListener('click', (e) => { e.stopPropagation(); entrerApplication(); demarrerQuiz(); });
+    // Écran de choix, façon sélection de personnage : chaque panneau
+    // lance directement le questionnaire de son service, et lui seul.
+    $('choixDartyBtn').addEventListener('click', () => { entrerApplication(); demarrerParcours('darty'); });
+    $('choixVieBtn').addEventListener('click', () => { entrerApplication(); demarrerParcours('vie'); });
     $('homeBtn').addEventListener('click', () => { retournerAccueil(); });
-    $('quizBackBtn').addEventListener('click', () => {
-      if (state.etape === 0) { retournerAccueil(); return; }
-      state.etape -= 1;
-      afficherQuestion();
-    });
-    $('quizNextBtn').addEventListener('click', () => {
-      if (state.etape < state.parcours.length - 1) { state.etape += 1; afficherQuestion(); }
-      else afficherResultat();
-    });
-    $('restartBtn').addEventListener('click', demarrerQuiz);
-    // Toucher n'importe où sur l'écran de veille lance directement
-    // le questionnaire, une question par écran, jusqu'à la fin.
-    $('idleScreen').addEventListener('click', (e) => {
-      if (!e.target.closest('button')) { entrerApplication(); demarrerQuiz(); }
-    });
+    $('quizBackBtn').addEventListener('click', etapePrecedente);
+    $('quizNextBtn').addEventListener('click', etapeSuivante);
+    $('fuiteBackBtn').addEventListener('click', etapePrecedente);
+    $('fuiteNextBtn').addEventListener('click', etapeSuivante);
+    $('restartBtn').addEventListener('click', retournerAccueil);
     // Toute interaction relance le minuteur de 90 s.
     ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
       document.addEventListener(evt, relancerMinuteur, { passive: true });
