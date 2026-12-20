@@ -52,6 +52,7 @@ export const SERVICES = {
     annuel: 'Offres annuelles à confirmer en magasin : base 99 €/an, 365 Personnel 199 €/an, 365 Famille 229 €/an.',
     inclusBase: [
       'Ma Protection by F-Secure jusqu’à 10 appareils : antivirus, anti-phishing, VPN, gestionnaire de mots de passe, protection identité et bancaire, contrôle parental.',
+      'Alertes en cas de fuite de vos données : Ma Protection vous prévient dès qu’une violation vous concerne.',
       'Experts Labo Fnac sur rendez-vous.',
       'Fnac+ inclus pendant toute la durée de l’abonnement.',
     ],
@@ -452,6 +453,9 @@ function afficherResultat() {
   }
 
   $('recoWhy').innerHTML = reco.pourquoi.map((x) => `<li>${x}</li>`).join('');
+  // Test gratuit F-Secure « votre email a-t-il déjà fuité ? » :
+  // uniquement sur la recommandation Fnac Vie, jamais côté Darty Max.
+  $('fuiteTest').hidden = reco.primaire !== 'vie';
   afficherEcran('screen-result');
   relancerMinuteur();
 }

@@ -103,4 +103,4 @@ Le site est publié avec GitHub Pages, à la racine de la branche `main` du dép
 `GuiBrg17/Fnac-Borne-Darty-Vie` : https://guibrg17.github.io/Fnac-Borne-Darty-Vie/
 
 Penser à incrémenter `?v=8` dans `index.html` à chaque mise à jour pour que
-les bornes rechargent les fichiers. Version actuelle : v8 (« Ordinateur » remis dans les appareils du parcours Darty Max, sans le smartphone — Darty Max Intégral couvre l'univers Multimédia, ordinateur et tablette compris, hors smartphones).
+les bornes rechargent les fichiers. Version actuelle : v9 (test gratuit F-Secure « votre email a-t-il déjà fuité ? » ajouté sur l'écran de recommandation Fnac Vie : QR code vers https://idtheftscanner.f-secure.com/idp/77710, le client scanne avec son smartphone et reçoit son rapport par email ; v8 : « Ordinateur » remis dans les appareils du parcours Darty Max, sans le smartphone).
